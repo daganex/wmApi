@@ -1,0 +1,29 @@
+package com.wm.api.common.error;
+
+import org.springframework.http.HttpStatus;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+/** 에러코드 */
+@Getter
+@RequiredArgsConstructor
+public enum ApiErrorCode {
+
+	// 400
+	INVALID_REQUEST       (HttpStatus.BAD_REQUEST,           "E40000", "요청 값을 확인해 주세요."),
+
+	// 404
+	NOT_FOUND             (HttpStatus.NOT_FOUND,             "E40400", "요청한 주소를 찾을 수 없어요."),
+
+	// 405
+	METHOD_NOT_ALLOWED    (HttpStatus.METHOD_NOT_ALLOWED,    "E40500", "지원하지 않는 요청 방식이에요."),
+
+	// 500
+	INTERNAL_SERVER_ERROR (HttpStatus.INTERNAL_SERVER_ERROR, "E50000", "잠시 후 다시 시도해 주세요.");
+
+	private final HttpStatus status;
+	private final String code;
+	private final String message;
+
+}
