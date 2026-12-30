@@ -24,7 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Aspect
 @Component
 @RequiredArgsConstructor
-public class RequestLogAop {
+public class ApiLogAop {
 
 	/** 비밀번호, 토큰 필드 */
 	private static final String SECRET_FIELD = "(?i)\"(\\w*(?:password|token)\\w*)\":\"(?:[^\"\\\\]|\\\\.)*\"";
@@ -33,7 +33,7 @@ public class RequestLogAop {
 	private final JsonMapper jsonMapper;
 
 	@Around("execution(public * com.wm.api.domain..controller..*(..))")
-	public Object logRequest(ProceedingJoinPoint joinPoint) throws Throwable {
+	public Object logApi(ProceedingJoinPoint joinPoint) throws Throwable {
 
 		/* 요청 정보 */
 		String url   = request.getMethod() + " " + request.getRequestURI();
