@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.wm.api.common.error.ApiException;
-import com.wm.api.common.response.ResVO;
+import com.wm.api.common.response.ResDTO;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -88,7 +88,7 @@ public class ApiLogAop {
 	/** 응답 본문 조회, 파일 응답은 제외 */
 	private Object getResponseBody(Object result) {
 
-		if (result instanceof ResponseEntity<?> response && response.getBody() instanceof ResVO<?>) {
+		if (result instanceof ResponseEntity<?> response && response.getBody() instanceof ResDTO<?>) {
 			return response.getBody();
 		}
 

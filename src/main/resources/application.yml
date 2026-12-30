@@ -9,5 +9,6 @@ server:
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.wm.api.common.entity, com.wm.api.domain.**.dto
   configuration:
     map-underscore-to-camel-case: true
