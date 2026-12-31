@@ -67,6 +67,8 @@ public class LoginService {
 		/* 이용 정지 */
 		if (member.getDisabled()) {
 			result.setResult(STOP);
+			result.setAccessToken(jwtProvider.createAccessToken(member.getId()));
+			result.setRefreshToken(jwtProvider.createRefreshToken(member.getId()));
 			return result;
 		}
 
@@ -107,6 +109,8 @@ public class LoginService {
 		/* 이용 정지 */
 		if (member.getDisabled()) {
 			result.setResult(STOP);
+			result.setAccessToken(jwtProvider.createAccessToken(member.getId()));
+			result.setRefreshToken(jwtProvider.createRefreshToken(member.getId()));
 			return result;
 		}
 

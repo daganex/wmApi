@@ -17,9 +17,13 @@ public enum ApiErrorCode {
 	BANNED_NICKNAME       (HttpStatus.BAD_REQUEST,           "E40003", "사용할 수 없는 닉네임이에요"),
 	DUPLICATE_NICKNAME    (HttpStatus.BAD_REQUEST,           "E40004", "이미 쓰는 닉네임이에요"),
 	DUPLICATE_RECORD      (HttpStatus.BAD_REQUEST,           "E40005", "이미 기록이 있는 날이에요"),
+	WAITING_INQUIRY       (HttpStatus.BAD_REQUEST,           "E40006", "답변을 받으면 새로 문의할 수 있어요"),
 
 	// 401
 	UNAUTHORIZED          (HttpStatus.UNAUTHORIZED,          "E40100", "로그인이 필요해요."),
+
+	// 403
+	STOPPED_MEMBER        (HttpStatus.FORBIDDEN,             "E40300", "이용이 정지된 계정이에요"),
 
 	// 404
 	NOT_FOUND             (HttpStatus.NOT_FOUND,             "E40400", "요청한 주소를 찾을 수 없어요."),
