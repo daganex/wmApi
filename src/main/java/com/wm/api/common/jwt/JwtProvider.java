@@ -19,12 +19,19 @@ public class JwtProvider {
 	private static final String TOKEN_TYPE = "type";
 	private static final String ACCESS     = "ACCESS";
 	private static final String REFRESH    = "REFRESH";
+	private static final String JOIN       = "JOIN";
+	private static final String LOGIN_TYPE = "loginType";
 
 	private final SecretKey secretKey;
 	private final long accessTime;
 	private final long refreshTime;
+	private final long joinTime;
 
-	public JwtProvider(@Value("${jwt.secret}") String secret, @Value("${jwt.access-minutes}") long accessMinutes, @Value("${jwt.refresh-days}") long refreshDays) {
+	public JwtProvider(
+		@Value("${jwt.secret}") String secret, 
+		@Value("${jwt.access-minutes}") long accessMinutes,
+		@Value("${jwt.refresh-days}") long refreshDays, 
+		@Value("${jwt.join-minutes}") long joinMinutes) {
 
 		/* 서명 키 */
 		secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
@@ -32,6 +39,7 @@ public class JwtProvider {
 		/* 밀리초 변환 */
 		accessTime  = accessMinutes * 60 * 1000;
 		refreshTime = refreshDays * 24 * 60 * 60 * 1000;
+		joinTime    = joinMinutes * 60 * 1000;
 	}
 
 	/** 접속 토큰 발급 */
@@ -42,6 +50,21 @@ public class JwtProvider {
 	/** 재발급 토큰 발급 */
 	public String createRefreshToken(Long memberId) {
 		return createToken(memberId, REFRESH, refreshTime);
+	}
+
+	/** 가입 토큰 발급 */
+	public String createJoinToken(String loginType, String socialId) {
+
+		long now = System.currentTimeMillis();
+
+		return Jwts.builder()
+				.subject(socialId)						// 카카오, 구글 회원 번호
+				.claim(TOKEN_TYPE, JOIN)				// 토큰 종류
+				.claim(LOGIN_TYPE, loginType)			// 로그인 종류
+				.issuedAt(new Date(now))				// 만든 시간
+				.expiration(new Date(now + joinTime))	// 만료 시간
+				.signWith(secretKey, Jwts.SIG.HS512)	// 서명
+				.compact();
 	}
 
 	/** 접속 토큰의 회원 번호 조회 */

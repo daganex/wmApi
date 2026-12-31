@@ -12,6 +12,7 @@ public enum ApiErrorCode {
 
 	// 400
 	INVALID_REQUEST       (HttpStatus.BAD_REQUEST,           "E40000", "요청 값을 확인해 주세요."),
+	LOGIN_FAILED          (HttpStatus.BAD_REQUEST,           "E40001", "로그인에 실패했어요. 다시 시도해 주세요."),
 
 	// 401
 	UNAUTHORIZED          (HttpStatus.UNAUTHORIZED,          "E40100", "로그인이 필요해요."),

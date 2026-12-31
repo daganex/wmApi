@@ -16,3 +16,12 @@ mybatis:
 jwt:
   access-minutes: 60
   refresh-days: 60
+  join-minutes: 30
+
+oauth:
+  kakao:
+    token-url: https://kauth.kakao.com/oauth/token
+    user-url: https://kapi.kakao.com/v2/user/me
+  google:
+    token-url: https://oauth2.googleapis.com/token
+    user-url: https://openidconnect.googleapis.com/v1/userinfo

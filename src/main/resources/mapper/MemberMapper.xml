@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wm.api.domain.member.mapper.MemberMapper">
+
+	<!-- 회원 조회 -->
+	<select id="selectMember" parameterType="MemberEntity" resultType="MemberEntity">
+		/* MemberMapper.selectMember */
+		SELECT
+			id,
+			disabled
+		FROM
+			tb_member
+		WHERE 1=1
+			AND login_type = #{loginType}
+			AND social_id  = #{socialId}
+	</select>
+
+	<!-- 마지막 이용일 수정 -->
+	<update id="updateMemberLastDate" parameterType="MemberEntity">
+		/* MemberMapper.updateMemberLastDate */
+		UPDATE
+			tb_member
+		SET
+			last_date = CURDATE()
+		WHERE 1=1
+			AND id = #{id}
+	</update>
+
+</mapper>
