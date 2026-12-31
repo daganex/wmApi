@@ -13,12 +13,15 @@
 			NOTICE_READ.id AS notice_read_id
 		FROM
 			tb_notice AS NOTICE
-			LEFT JOIN tb_notice_read AS NOTICE_READ ON NOTICE_READ.notice_id = NOTICE.id AND NOTICE_READ.member_id = #{memberId}
+		LEFT JOIN tb_notice_read AS NOTICE_READ 
+			ON NOTICE_READ.notice_id = NOTICE.id AND NOTICE_READ.member_id = #{memberId}
 		WHERE 1=1
 			AND NOTICE.disabled = FALSE
 			AND NOTICE.deleted  = FALSE
 			AND NOTICE.open_date <![CDATA[ <= ]]> NOW()
-		ORDER BY NOTICE.open_date DESC, NOTICE.id DESC
+		ORDER BY 
+			NOTICE.open_date DESC, 
+			NOTICE.id DESC
 	</select>
 
 	<!-- 공지사항 조회 -->
