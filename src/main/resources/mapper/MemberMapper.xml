@@ -15,6 +15,19 @@
 			AND social_id  = #{socialId}
 	</select>
 
+	<!-- 번호로 회원 조회 -->
+	<select id="selectMemberById" parameterType="MemberEntity" resultType="MemberEntity">
+		/* MemberMapper.selectMemberById */
+		SELECT
+			id,
+			disabled,
+			created_date
+		FROM
+			tb_member
+		WHERE 1=1
+			AND id = #{id}
+	</select>
+
 	<!-- 회원 등록 -->
 	<insert id="insertMember" parameterType="MemberEntity" useGeneratedKeys="true" keyProperty="id">
 		/* MemberMapper.insertMember */

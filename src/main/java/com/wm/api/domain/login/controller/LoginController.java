@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.wm.api.common.response.ResDTO;
+import com.wm.api.domain.login.dto.LoginRefreshReqDTO;
 import com.wm.api.domain.login.dto.LoginReqDTO;
 import com.wm.api.domain.login.dto.LoginResDTO;
 import com.wm.api.domain.login.service.LoginService;
@@ -27,6 +28,12 @@ public class LoginController {
 	@PostMapping("/v1/login")
 	public ResponseEntity<ResDTO<LoginResDTO>> login(@RequestBody @Valid LoginReqDTO reqDTO) {
 		return ResDTO.toResponseEntity(loginService.login(reqDTO));
+	}
+
+	@Operation(summary = "로그인 토큰 재발급")
+	@PostMapping("/v1/login/refresh")
+	public ResponseEntity<ResDTO<LoginResDTO>> refresh(@RequestBody @Valid LoginRefreshReqDTO reqDTO) {
+		return ResDTO.toResponseEntity(loginService.refresh(reqDTO));
 	}
 
 }

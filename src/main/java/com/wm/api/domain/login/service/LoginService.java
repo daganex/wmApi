@@ -6,6 +6,7 @@ import com.wm.api.common.entity.MemberEntity;
 import com.wm.api.common.error.ApiErrorCode;
 import com.wm.api.common.error.ApiException;
 import com.wm.api.common.jwt.JwtProvider;
+import com.wm.api.domain.login.dto.LoginRefreshReqDTO;
 import com.wm.api.domain.login.dto.LoginReqDTO;
 import com.wm.api.domain.login.dto.LoginResDTO;
 import com.wm.api.domain.member.mapper.MemberMapper;
@@ -61,6 +62,46 @@ public class LoginService {
 			result.setResult(JOIN);
 			result.setJoinToken(jwtProvider.createJoinToken(loginType, socialId));
 			return result;
+		}
+
+		/* 이용 정지 */
+		if (member.getDisabled()) {
+			result.setResult(STOP);
+			return result;
+		}
+
+		/* 마지막 이용일 수정 */
+		memberMapper.updateMemberLastDate(member);
+
+		/* 응답 값 설정 */
+		result.setResult(LOGIN);
+		result.setAccessToken(jwtProvider.createAccessToken(member.getId()));
+		result.setRefreshToken(jwtProvider.createRefreshToken(member.getId()));
+
+		return result;
+	}
+
+	/** 로그인 토큰 재발급 */
+	public LoginResDTO refresh(LoginRefreshReqDTO reqDTO) {
+
+		LoginResDTO result = new LoginResDTO();
+
+		/* 재발급 토큰 확인 */
+		Long memberId = jwtProvider.getRefreshMemberId(reqDTO.getRefreshToken());
+
+		if (memberId == null) {
+			throw new ApiException(ApiErrorCode.UNAUTHORIZED);
+		}
+
+		/* 회원 조회 */
+		MemberEntity searchEntity = new MemberEntity();
+		searchEntity.setId(memberId);
+
+		MemberEntity member = memberMapper.selectMemberById(searchEntity);
+
+		/* 탈퇴한 회원 */
+		if (member == null) {
+			throw new ApiException(ApiErrorCode.UNAUTHORIZED);
 		}
 
 		/* 이용 정지 */

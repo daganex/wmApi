@@ -11,6 +11,9 @@ public interface MemberMapper {
 	/** 회원 조회 */
 	public MemberEntity selectMember(MemberEntity entity);
 
+	/** 번호로 회원 조회 */
+	public MemberEntity selectMemberById(MemberEntity entity);
+
 	/** 회원 등록 */
 	public int insertMember(MemberEntity entity);
 
