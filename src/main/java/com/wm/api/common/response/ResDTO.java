@@ -54,6 +54,18 @@ public class ResDTO<T> {
 	}
 
 	/**
+	 * 성공 응답, 응답 값 없음
+	 *
+	 * @return ( ResponseEntity ) 공통 응답
+	 */
+	public static ResponseEntity<ResDTO<Void>> toResponseEntity() {
+		ResDTO<Void> resDTO = new ResDTO<>();
+		resDTO.setStatus(HttpStatus.OK.value());
+
+		return ResponseEntity.status(HttpStatus.OK).body(resDTO);
+	}
+
+	/**
 	 * 실패 응답
 	 *
 	 * @param errorCode ( ApiErrorCode ) 에러코드
