@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wm.api.domain.faq.mapper.FaqMapper">
+
+	<!-- 자주 묻는 질문 목록 조회 -->
+	<select id="selectFaqList" resultType="FaqEntity">
+		/* FaqMapper.selectFaqList */
+		SELECT
+			id,
+			question,
+			answer
+		FROM
+			tb_faq
+		WHERE 1=1
+			AND disabled = FALSE
+			AND deleted  = FALSE
+		ORDER BY id
+	</select>
+
+</mapper>
