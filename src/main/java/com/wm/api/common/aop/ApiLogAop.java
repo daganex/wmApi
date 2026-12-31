@@ -42,9 +42,10 @@ public class ApiLogAop {
 		if (ip == null) {
 			ip = request.getRemoteAddr();
 		}
+		String memberId = request.getRemoteUser() == null ? "-" : request.getRemoteUser();
 
 		/* 요청 로그 */
-		log.info("[REQ] {}{} | {} | {}", url, query, ip, toJson(getRequestBody(joinPoint)));
+		log.info("[REQ] {}{} | {} | {} | {}", url, query, ip, memberId, toJson(getRequestBody(joinPoint)));
 
 		long start = System.currentTimeMillis();
 

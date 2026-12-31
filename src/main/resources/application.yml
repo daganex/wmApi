@@ -12,3 +12,7 @@ mybatis:
   type-aliases-package: com.wm.api.common.entity, com.wm.api.domain.**.dto
   configuration:
     map-underscore-to-camel-case: true
+
+jwt:
+  access-minutes: 60
+  refresh-days: 60

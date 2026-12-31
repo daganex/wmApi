@@ -14,21 +14,30 @@ java {
 	}
 }
 
+// 라이브러리를 내려받을 저장소
 repositories {
 	mavenCentral()
 }
 
 dependencies {
+	// SpringBoot
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'org.springframework.boot:spring-boot-starter-aspectj'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
 
+	// JWT
+	implementation 'io.jsonwebtoken:jjwt-api:0.13.0'
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
+
+	// DB
 	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:4.1.0'
+	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 
+	// Swagger
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
 
+	// Lombok
 	compileOnly 'org.projectlombok:lombok'
-
 	annotationProcessor 'org.projectlombok:lombok'
-
-	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 }

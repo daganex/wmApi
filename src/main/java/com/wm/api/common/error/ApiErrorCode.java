@@ -13,6 +13,9 @@ public enum ApiErrorCode {
 	// 400
 	INVALID_REQUEST       (HttpStatus.BAD_REQUEST,           "E40000", "요청 값을 확인해 주세요."),
 
+	// 401
+	UNAUTHORIZED          (HttpStatus.UNAUTHORIZED,          "E40100", "로그인이 필요해요."),
+
 	// 404
 	NOT_FOUND             (HttpStatus.NOT_FOUND,             "E40400", "요청한 주소를 찾을 수 없어요."),
 
