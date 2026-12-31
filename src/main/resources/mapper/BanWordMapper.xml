@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wm.api.domain.banword.mapper.BanWordMapper">
+
+	<!-- 글에 들어 있는 금지어 조회 -->
+	<select id="selectBanWord" resultType="String">
+		/* BanWordMapper.selectBanWord */
+		SELECT
+			word
+		FROM
+			tb_ban_word
+		WHERE 1=1
+			AND INSTR(#{text}, word) > 0
+		ORDER BY id
+		LIMIT 1
+	</select>
+
+</mapper>

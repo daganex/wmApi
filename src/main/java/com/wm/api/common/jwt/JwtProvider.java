@@ -7,6 +7,9 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import com.wm.api.common.entity.MemberEntity;
+
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -75,6 +78,30 @@ public class JwtProvider {
 	/** 재발급 토큰의 회원 번호 조회 */
 	public Long getRefreshMemberId(String token) {
 		return getMemberId(token, REFRESH);
+	}
+
+	/** 가입 토큰의 카카오, 구글 회원 정보 조회 */
+	public MemberEntity getJoinMember(String token) {
+
+		try {
+
+			Claims claims = Jwts.parser()
+					.verifyWith(secretKey)		// 서명 확인
+					.require(TOKEN_TYPE, JOIN)	// 토큰 종류 확인
+					.build()
+					.parseSignedClaims(token)	// 만료 시간 확인
+					.getPayload();
+
+			MemberEntity member = new MemberEntity();
+			member.setSocialId(claims.getSubject());
+			member.setLoginType(claims.get(LOGIN_TYPE, String.class));
+
+			return member;
+
+		} catch (JwtException | IllegalArgumentException e) {
+
+			return null; // 비정상 토큰
+		}
 	}
 
 	/** 토큰 발급 */

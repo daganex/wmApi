@@ -15,6 +15,22 @@
 			AND social_id  = #{socialId}
 	</select>
 
+	<!-- 회원 등록 -->
+	<insert id="insertMember" parameterType="MemberEntity" useGeneratedKeys="true" keyProperty="id">
+		/* MemberMapper.insertMember */
+		INSERT INTO tb_member (
+			nickname,
+			social_id,
+			login_type,
+			last_date
+		) VALUES (
+			#{nickname},
+			#{socialId},
+			#{loginType},
+			CURDATE()
+		)
+	</insert>
+
 	<!-- 마지막 이용일 수정 -->
 	<update id="updateMemberLastDate" parameterType="MemberEntity">
 		/* MemberMapper.updateMemberLastDate */

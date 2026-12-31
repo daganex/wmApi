@@ -13,6 +13,9 @@ public enum ApiErrorCode {
 	// 400
 	INVALID_REQUEST       (HttpStatus.BAD_REQUEST,           "E40000", "요청 값을 확인해 주세요."),
 	LOGIN_FAILED          (HttpStatus.BAD_REQUEST,           "E40001", "로그인에 실패했어요. 다시 시도해 주세요."),
+	INVALID_JOIN_TOKEN    (HttpStatus.BAD_REQUEST,           "E40002", "다시 로그인해 주세요."),
+	BANNED_NICKNAME       (HttpStatus.BAD_REQUEST,           "E40003", "사용할 수 없는 닉네임이에요"),
+	DUPLICATE_NICKNAME    (HttpStatus.BAD_REQUEST,           "E40004", "이미 쓰는 닉네임이에요"),
 
 	// 401
 	UNAUTHORIZED          (HttpStatus.UNAUTHORIZED,          "E40100", "로그인이 필요해요."),
